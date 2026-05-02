@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Vite reference copy; not part of the Next.js app
+    "forgeide/**",
+    ".workspace/**",
   ]),
 ]);
 

@@ -39,3 +39,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Cloned repos for local IDE
+/.workspace/
+
+# Prisma local SQLite (if you ever switch back for quick tests)
+/dev.db
+/dev.db-journal

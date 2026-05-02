@@ -1,26 +1,127 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500&family=Playfair+Display:ital,wght@1,400;1,700&family=JetBrains+Mono:ital,wght@0,400..700;1,400..700&display=swap');
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-surface: #ffffff;
+  --color-on-surface: #1a1a1a;
+  --color-background: #f5f5f4;
+  --color-on-background: #1a1a1a;
+  --color-primary: #1a1a1a;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #efeee9;
+  --color-on-primary-container: #1a1a1a;
+  --color-outline: rgba(26,26,26,0.1);
+  
+  /* Feature Colors */
+  --color-error: #93000a;
+  --color-on-error: #ffffff;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", "Georgia", serif;
+  --font-mono: "Space Grotesk", ui-monospace, SFMono-Regular, monospace;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  body {
+    @apply bg-background text-on-background font-sans antialiased;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.label-caps {
+  @apply text-[11px] uppercase font-semibold tracking-[0.15em] opacity-60;
 }
+
+.massive-title {
+  @apply text-[96px] md:text-[124px] font-extrabold leading-[0.8] tracking-[-0.05em] uppercase text-primary;
+}
+
+.serif-accent {
+  @apply font-serif italic text-xl leading-relaxed text-neutral-600;
+}
+
+.editorial-divider {
+  @apply h-[2px] bg-primary w-full my-4 opacity-10;
+}
+
+.grid-pattern {
+  background-image: radial-gradient(circle at 1px 1px, rgba(26, 26, 26, 0.05) 1px, transparent 0);
+  background-size: 40px 40px;
+}
+
+.editorial-card {
+  @apply bg-white border border-outline p-8 transition-all hover:bg-primary-container/20 shadow-sm hover:shadow-md;
+}
+
+.editor-chrome {
+  @apply border border-primary bg-white shadow-[24px_24px_0px_0px_rgba(26,26,26,0.05)];
+}
+
+.vulnerability-pulse {
+  background: rgba(147, 0, 10, 0.03);
+  border-left: 2px solid theme('colors.error');
+  position: relative;
+}
+
+/* Monaco — vulnerability highlights (severity via Editor.tsx classes) */
+.monaco-editor .codeshield-vuln-line {
+  box-sizing: border-box;
+}
+
+.monaco-editor .codeshield-vuln-inline {
+  border-radius: 3px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* Critical — deepest red accent + strong underline band */
+.monaco-editor .codeshield-vuln-line.codeshield-sev-critical,
+.monaco-editor .codeshield-vuln-inline.codeshield-sev-critical {
+  background-color: rgba(183, 28, 28, 0.16);
+  box-shadow: inset 0 -3px 0 0 rgba(211, 47, 47, 1);
+}
+
+/* High — red underline (inset bottom rule, readable on vs-dark) */
+.monaco-editor .codeshield-vuln-line.codeshield-sev-high,
+.monaco-editor .codeshield-vuln-inline.codeshield-sev-high {
+  background-color: rgba(229, 57, 53, 0.1);
+  box-shadow: inset 0 -2px 0 0 rgba(229, 57, 53, 0.96);
+}
+
+/* Medium — amber / yellow */
+.monaco-editor .codeshield-vuln-line.codeshield-sev-medium,
+.monaco-editor .codeshield-vuln-inline.codeshield-sev-medium {
+  background-color: rgba(255, 193, 7, 0.12);
+  box-shadow: inset 0 -2px 0 0 rgba(251, 192, 45, 0.94);
+}
+
+/* Low — blue */
+.monaco-editor .codeshield-vuln-line.codeshield-sev-low,
+.monaco-editor .codeshield-vuln-inline.codeshield-sev-low {
+  background-color: rgba(33, 150, 243, 0.11);
+  box-shadow: inset 0 -2px 0 0 rgba(66, 165, 245, 0.95);
+}
+
+/* Info — teal (distinct from low blue) */
+.monaco-editor .codeshield-vuln-line.codeshield-sev-info,
+.monaco-editor .codeshield-vuln-inline.codeshield-sev-info {
+  background-color: rgba(0, 121, 107, 0.12);
+  box-shadow: inset 0 -2px 0 0 rgba(38, 166, 154, 0.92);
+}
+
+.monaco-editor .codeshield-dirty-glyph::before {
+  content: "";
+  display: block;
+  width: 7px;
+  height: 7px;
+  margin: 7px auto 0;
+  border-radius: 9999px;
+  background: #43a047;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35);
+}
+
+/* Monaco — lines touched by last LLM fix (diff vs buffer snapshot before apply) */
+.monaco-editor .codeshield-llm-change-line {
+  background-color: rgba(156, 39, 176, 0.14);
+  border-left: 3px solid rgba(186, 104, 200, 0.75);
+}
+
